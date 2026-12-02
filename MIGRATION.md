@@ -10,12 +10,12 @@ Branding/package changes:
 - Docker image: `chipguard-ai:latest`
 - Environment: `SENTINEL_*` → `CHIPGUARD_*`
 
-Cost changes:
-- Removed the paid Anthropic backend and SDK dependency.
-- Default live-model backend is local Ollama.
-- Replay mode runs without any LLM or API key.
-- Core Python package has no third-party runtime dependencies.
+Implementation changes:
+- Removed the previous hosted-model provider integration.
+- Added Ollama as an optional local model backend.
+- Retained deterministic replay for repeatable integration testing.
+- Core Python package uses the standard library at runtime.
 
 The replay backend is deterministic and must not be presented as live autonomous AI.
-Ollama is the free local inference option; model quality and speed depend on the user's
-own computer. The project requires free EDA tooling (Verilator, compiler toolchain).
+Ollama model quality and speed depend on the user's local compute environment. The
+project uses Verilator and a supported compiler toolchain for RTL validation.

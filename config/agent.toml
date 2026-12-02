@@ -1,5 +1,5 @@
-# CHIPGUARD agent configuration. Local Ollama is free; replay mode needs no model at all.
-backend = "ollama"               # "ollama" (local/free) | "replay" (offline deterministic)
+# CHIPGUARD agent configuration.
+backend = "ollama"               # "ollama" (local model) | "replay" (offline deterministic)
 model = "qwen2.5-coder:3b"
 max_tokens = 4096 # retained for config compatibility; Ollama controls its own context
 max_tool_steps = 10              # tool-use steps per agent call before the submit tool is forced

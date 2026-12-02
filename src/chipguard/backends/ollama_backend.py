@@ -1,7 +1,4 @@
-"""Free local LLM backend using Ollama's native /api/chat tool calling API.
-
-No API key, hosted inference, or Python SDK is required. Ollama runs locally.
-"""
+"""Local model backend using Ollama's native chat and tool-calling interface."""
 from __future__ import annotations
 
 import json

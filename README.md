@@ -1,29 +1,22 @@
 # CHIPGUARD AI
 ## Autonomous RTL Verification, Debugging & Self-Repair
 
-CHIPGUARD AI is a local-first engineering project for verifying SystemVerilog RTL,
-collecting simulation evidence, diagnosing failures, proposing guarded patches, and
-re-running regression tests.
+CHIPGUARD AI is an engineering platform for SystemVerilog RTL verification,
+simulation-evidence analysis, failure diagnosis, guarded patch generation, and
+regression-based repair validation.
 
 It is derived from the CHIPGUARD RTL prototype and retains its verification-first
 architecture and design corpus. The project has been rebranded as CHIPGUARD AI.
 
-## Cost policy: no paid services required
+## Execution modes
 
-The complete core workflow can be run without paid APIs, cloud credits, subscriptions,
-or an API key.
+CHIPGUARD AI supports two execution modes:
 
-Two execution modes are provided:
-
-- **Replay mode**: deterministic recorded agent decisions; fully offline after setup.
-  This exercises real RTL simulation, patch guardrails, and re-verification, but does
-  not represent live model reasoning.
-- **Ollama mode**: optional local model inference using Ollama on your own computer.
-  Ollama software and supported models are free to use; inference consumes local RAM,
-  CPU/GPU and electricity. No hosted model API is called.
-
-The Anthropic/Claude backend and its SDK dependency have been removed from the
-supported implementation. No API key is needed.
+- **Replay mode**: deterministic recorded agent decisions for repeatable workflow
+  demonstrations and integration testing. It exercises RTL simulation, patch
+  guardrails, and independent re-verification; it is not live model reasoning.
+- **Ollama mode**: optional local model inference using a supported coding model.
+  Model performance depends on the selected model and available compute resources.
 
 ## Included designs
 
@@ -37,7 +30,7 @@ The project includes SystemVerilog testbenches, SVA checkers, injected faulty va
 recorded replay decisions, Python orchestration, patch guardrails, waveform parsing,
 and benchmark reporting.
 
-## Free software stack
+## Software stack
 
 - Python 3.11+
 - Verilator 5+
@@ -49,7 +42,7 @@ and benchmark reporting.
 No Python runtime dependencies are required by the core package beyond the standard
 library. Packaging uses setuptools.
 
-## Option A — deterministic offline setup (no LLM required)
+## Option A — deterministic replay setup
 
 On Ubuntu / WSL:
 
@@ -85,7 +78,7 @@ chipguard bench --backend replay
 Replay fixtures exist only for the catalogued bugs. Replay is an offline integration
 test and not an AI model evaluation.
 
-## Option B — free local AI with Ollama
+## Option B — local model-assisted workflow with Ollama
 
 1. Install Ollama from https://ollama.com/ .
 2. Pull a coding model:
@@ -173,9 +166,9 @@ rate before running the acceptance flow.
 - Current repair validation is simulation-based; formal equivalence/SymbiYosys integration
   is a future extension.
 - Replay mode uses recorded model decisions and must not be described as autonomous AI.
-- Ollama inference is local and free but is limited by local compute resources.
+- Ollama inference performance is limited by available local compute resources.
 
-## Browser dashboard (free, no extra Python packages)
+## Browser dashboard
 
 The EDA-style dashboard is implemented with Python's standard library and the existing CHIPGUARD CLI:
 
@@ -188,3 +181,8 @@ python dashboard/server.py
 Open `http://127.0.0.1:8501`. The dashboard offers only the eight catalogued design/bug combinations; it does not accept arbitrary shell commands, user RTL uploads, or arbitrary file paths. Use **Replay** for a deterministic offline demonstration. Use **Ollama** only after the local Ollama service and model are ready. Replay is not live model reasoning.
 
 The server binds to `127.0.0.1` by default. Do not change it to `0.0.0.0` for a public demo. See [dashboard/README.md](dashboard/README.md) for temporary Cloudflare sharing and the permanent GitHub Pages site workflow.
+
+
+---
+
+**Created by KUSUMURU SURESH KUMAR**

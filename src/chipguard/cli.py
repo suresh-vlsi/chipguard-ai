@@ -141,7 +141,7 @@ def cmd_smoke(args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="chipguard", description="CHIPGUARD AI: free local-first RTL verification, debug and repair")
+    p = argparse.ArgumentParser(prog="chipguard", description="CHIPGUARD AI: RTL verification, debugging and repair")
     p.add_argument("--version", action="version", version=__version__)
     sub = p.add_subparsers(dest="cmd", required=True)
 

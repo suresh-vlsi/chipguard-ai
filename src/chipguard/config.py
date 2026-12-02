@@ -53,7 +53,7 @@ def find_design_dirs(designs_root: str | Path) -> list[Path]:
 
 @dataclass
 class AgentConfig:
-    backend: str = "ollama"              # ollama (local/free) | replay (offline deterministic)
+    backend: str = "ollama"              # ollama (local model) | replay (offline deterministic)
     model: str = "qwen2.5-coder:3b"
     max_tokens: int = 4096
     max_tool_steps: int = 10
