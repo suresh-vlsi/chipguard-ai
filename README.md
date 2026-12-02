@@ -8,6 +8,10 @@ regression-based repair validation.
 It is derived from the CHIPGUARD RTL prototype and retains its verification-first
 architecture and design corpus. The project has been rebranded as CHIPGUARD AI.
 
+## Interactive Dashboard
+
+![CHIPGUARD AI Dashboard](assets/CHIPGUARD_AI_Dashboard.png)
+
 ## Execution modes
 
 CHIPGUARD AI supports two execution modes:
