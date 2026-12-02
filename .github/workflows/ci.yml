@@ -16,6 +16,8 @@ jobs:
       - run: docker build -t chipguard-ai:latest .
       - name: Toolchain
         run: docker run --rm chipguard-ai:latest doctor
+      - name: Prepare run artifacts
+        run: mkdir -p runs && chmod 777 runs
       - name: Golden RTL clean + every bug caught by SVA/scoreboard
         run: docker run --rm -v $PWD/runs:/app/runs chipguard-ai:latest smoke
       - name: Full agent pipeline (recorded LLM answers, real simulation)
