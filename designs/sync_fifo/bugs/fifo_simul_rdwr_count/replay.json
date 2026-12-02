@@ -1,0 +1,32 @@
+{
+  "debugger": [
+    {
+      "root_cause_category": "counter_logic",
+      "suspect_file": "rtl/sync_fifo.sv",
+      "suspect_lines": [
+        41,
+        42
+      ],
+      "confidence": 0.9,
+      "summary": "The count update uses if/else-if priority, so a simultaneous accepted read+write increments the count instead of leaving it unchanged.",
+      "explanation": "When do_wr and do_rd are both true the first branch wins and count goes up by one although one word entered and one left. a_count_model fails on the first cycle with a simultaneous accepted read and write; later full/empty flags and data drift as a consequence.",
+      "evidence": [
+        "a_count_model: count is one higher than spec occupancy",
+        "the failing cycle has wr_en=1, rd_en=1 and count in 1..DEPTH-1",
+        "no failures during pure-fill or pure-drain phases"
+      ]
+    }
+  ],
+  "fixer": [
+    {
+      "rationale": "Decode {do_wr, do_rd} so the simultaneous case holds count steady.",
+      "edits": [
+        {
+          "file": "rtl/sync_fifo.sv",
+          "search": "      if (do_wr)      count <= count + 1'b1;\n      else if (do_rd) count <= count - 1'b1;",
+          "replace": "      case ({do_wr, do_rd})\n        2'b10:   count <= count + 1'b1;\n        2'b01:   count <= count - 1'b1;\n        default: count <= count;\n      endcase"
+        }
+      ]
+    }
+  ]
+}

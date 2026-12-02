@@ -1,0 +1,33 @@
+runs/
+__pycache__/
+*.egg-info/
+.venv/
+obj_dir/
+*.vcd
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Generated simulation and verification outputs
+runs/
+obj_dir/
+*.vcd
+*.fst
+*.log
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/

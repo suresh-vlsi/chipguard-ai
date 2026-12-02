@@ -1,0 +1,5 @@
+id = "fifo_full_off_by_one"
+title = "full flag asserts one entry early"
+category = "flag_logic"
+file = "rtl/sync_fifo.sv"
+lines = [22, 22]

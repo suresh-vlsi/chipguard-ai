@@ -1,0 +1,31 @@
+{
+  "debugger": [
+    {
+      "root_cause_category": "arbitration_logic",
+      "suspect_file": "rtl/rr_arbiter.sv",
+      "suspect_lines": [
+        33,
+        33
+      ],
+      "confidence": 0.9,
+      "summary": "The last-granted pointer is always loaded with N-1, so the scan always starts at requester 0 and the arbiter degenerates to fixed priority.",
+      "explanation": "The update stores N-1 instead of the index j that won, so priority never rotates. Under sustained contention requester 0 wins every cycle and higher-numbered requesters starve, triggering a_no_starvation and grant mismatches in the reference model.",
+      "evidence": [
+        "a_no_starvation: a requester waited N cycles",
+        "grant is always the lowest-index requester under full contention"
+      ]
+    }
+  ],
+  "fixer": [
+    {
+      "rationale": "Store the granted index j in 'last'.",
+      "edits": [
+        {
+          "file": "rtl/rr_arbiter.sv",
+          "search": "if (grant[j]) last <= IW'(N-1);",
+          "replace": "if (grant[j]) last <= IW'(j);"
+        }
+      ]
+    }
+  ]
+}

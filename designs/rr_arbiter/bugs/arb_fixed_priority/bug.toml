@@ -1,0 +1,5 @@
+id = "arb_fixed_priority"
+title = "pointer never rotates (fixed priority)"
+category = "arbitration_logic"
+file = "rtl/rr_arbiter.sv"
+lines = [33, 33]

@@ -1,0 +1,8 @@
+name = "sync_fifo"
+top = "sync_fifo"
+tb_top = "tb_sync_fifo"
+clk_period_ns = 10
+rtl  = ["rtl/sync_fifo.sv"]
+tb   = ["tb/tb_sync_fifo.sv"]
+sva  = ["sva/sync_fifo_sva.sv"]
+spec = "spec.md"

@@ -1,0 +1,5 @@
+id = "fifo_write_when_full"
+title = "write accepted while full"
+category = "flag_logic"
+file = "rtl/sync_fifo.sv"
+lines = [24, 24]

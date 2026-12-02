@@ -1,0 +1,31 @@
+{
+  "debugger": [
+    {
+      "root_cause_category": "handshake_protocol",
+      "suspect_file": "rtl/stream_reg.sv",
+      "suspect_lines": [
+        21,
+        21
+      ],
+      "confidence": 0.9,
+      "summary": "m_valid is only ever set and never cleared when no new input arrives, so the last item is delivered repeatedly.",
+      "explanation": "When the held item is consumed and s_valid is low the register must become empty. The buggy update leaves m_valid high, so the same word is delivered again. a_valid_matches_occupancy fails because the spec occupancy dropped to zero while m_valid stayed 1, and the scoreboard sees unexpected outputs.",
+      "evidence": [
+        "a_valid_matches_occupancy: m_valid=1 with occupancy 0",
+        "TB: unexpected_output with nothing outstanding"
+      ]
+    }
+  ],
+  "fixer": [
+    {
+      "rationale": "Load m_valid from s_valid whenever the register can accept, so it clears when no new item arrives.",
+      "edits": [
+        {
+          "file": "rtl/stream_reg.sv",
+          "search": "if (s_valid) m_valid <= 1'b1;",
+          "replace": "m_valid <= s_valid;"
+        }
+      ]
+    }
+  ]
+}

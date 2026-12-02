@@ -1,0 +1,14 @@
+# CHIPGUARD agent configuration. Local Ollama is free; replay mode needs no model at all.
+backend = "ollama"               # "ollama" (local/free) | "replay" (offline deterministic)
+model = "qwen2.5-coder:3b"
+max_tokens = 4096 # retained for config compatibility; Ollama controls its own context
+max_tool_steps = 10              # tool-use steps per agent call before the submit tool is forced
+
+max_iterations = 3               # repair attempts before giving up
+detect_seeds   = [1, 2, 3]       # seeds used to expose the bug
+validate_seeds = [1, 2, 3, 4, 5, 6, 7, 8]   # seeds a candidate fix must pass (superset of detect seeds)
+max_patch_lines = 40             # guardrail: maximum added+removed lines per patch
+
+sim_timeout_s = 300
+waveform_cycles_before = 8
+runs_dir = "runs"

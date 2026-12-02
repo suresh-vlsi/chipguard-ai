@@ -1,0 +1,31 @@
+{
+  "debugger": [
+    {
+      "root_cause_category": "reset_value",
+      "suspect_file": "rtl/rr_arbiter.sv",
+      "suspect_lines": [
+        30,
+        30
+      ],
+      "confidence": 0.9,
+      "summary": "The pointer resets to 0, so the first scan after reset starts at requester 1 instead of requester 0.",
+      "explanation": "The spec says the search starts at requester 0 after reset, which requires last == N-1. With last reset to 0 the first grant after reset skips requester 0 when everyone requests; the reference model flags the very first post-reset grant.",
+      "evidence": [
+        "first grant_mismatch occurs on the first cycle after reset release",
+        "subsequent grants follow a consistent but shifted rotation"
+      ]
+    }
+  ],
+  "fixer": [
+    {
+      "rationale": "Reset 'last' to N-1 so the first search starts at requester 0.",
+      "edits": [
+        {
+          "file": "rtl/rr_arbiter.sv",
+          "search": "last <= '0;",
+          "replace": "last <= IW'(N-1);"
+        }
+      ]
+    }
+  ]
+}

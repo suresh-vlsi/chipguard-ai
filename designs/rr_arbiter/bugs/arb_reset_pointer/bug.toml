@@ -1,0 +1,5 @@
+id = "arb_reset_pointer"
+title = "wrong pointer reset value"
+category = "reset_value"
+file = "rtl/rr_arbiter.sv"
+lines = [30, 30]

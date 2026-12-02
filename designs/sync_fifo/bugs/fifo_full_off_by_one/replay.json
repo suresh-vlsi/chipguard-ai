@@ -1,0 +1,32 @@
+{
+  "debugger": [
+    {
+      "root_cause_category": "flag_logic",
+      "suspect_file": "rtl/sync_fifo.sv",
+      "suspect_lines": [
+        22,
+        22
+      ],
+      "confidence": 0.9,
+      "summary": "The 'full' flag compares count against DEPTH-1, so the FIFO reports full one entry early.",
+      "explanation": "a_full_flag fails when the spec occupancy reaches DEPTH-1 while 'full' is already 1. Because do_wr is gated by !full, the FIFO silently refuses the final write and can only ever hold DEPTH-1 words; the scoreboard then sees read data mismatches. The spec says full is high iff count == DEPTH.",
+      "evidence": [
+        "a_full_flag failed with full=1 and occupancy=DEPTH-1",
+        "a_count_model stays consistent, so the counter itself is correct",
+        "scoreboard mismatches appear only after a fill-to-full phase"
+      ]
+    }
+  ],
+  "fixer": [
+    {
+      "rationale": "Compare count with DEPTH, as required by the spec.",
+      "edits": [
+        {
+          "file": "rtl/sync_fifo.sv",
+          "search": "assign full    = (count == DEPTH-1);",
+          "replace": "assign full    = (count == DEPTH);"
+        }
+      ]
+    }
+  ]
+}

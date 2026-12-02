@@ -1,0 +1,2 @@
+# CHIPGUARD core uses only the Python standard library.
+# Verilator is installed separately by the system package manager or Docker.

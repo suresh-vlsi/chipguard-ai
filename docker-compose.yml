@@ -1,0 +1,13 @@
+services:
+  chipguard:
+    build: .
+    image: chipguard-ai:latest
+    environment:
+      - CHIPGUARD_MODEL=qwen2.5-coder:3b
+      - CHIPGUARD_BACKEND=ollama
+      - OLLAMA_HOST=http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./runs:/app/runs
+      - ./designs:/app/designs

@@ -1,0 +1,8 @@
+name = "stream_reg"
+top = "stream_reg"
+tb_top = "tb_stream_reg"
+clk_period_ns = 10
+rtl  = ["rtl/stream_reg.sv"]
+tb   = ["tb/tb_stream_reg.sv"]
+sva  = ["sva/stream_reg_sva.sv"]
+spec = "spec.md"

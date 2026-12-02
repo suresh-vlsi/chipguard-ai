@@ -1,0 +1,25 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: PYTHONPATH=src python -m unittest discover -s tests -t . -v
+
+  rtl-flow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t chipguard-ai:latest .
+      - name: Toolchain
+        run: docker run --rm chipguard-ai:latest doctor
+      - name: Golden RTL clean + every bug caught by SVA/scoreboard
+        run: docker run --rm -v $PWD/runs:/app/runs chipguard-ai:latest smoke
+      - name: Full agent pipeline (recorded LLM answers, real simulation)
+        run: docker run --rm -v $PWD/runs:/app/runs chipguard-ai:latest bench --backend replay
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: chipguard-runs, path: runs/ }

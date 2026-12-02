@@ -1,0 +1,8 @@
+name = "rr_arbiter"
+top = "rr_arbiter"
+tb_top = "tb_rr_arbiter"
+clk_period_ns = 10
+rtl  = ["rtl/rr_arbiter.sv"]
+tb   = ["tb/tb_rr_arbiter.sv"]
+sva  = ["sva/rr_arbiter_sva.sv"]
+spec = "spec.md"

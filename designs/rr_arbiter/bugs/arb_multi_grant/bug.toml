@@ -1,0 +1,5 @@
+id = "arb_multi_grant"
+title = "multiple grants asserted"
+category = "arbitration_logic"
+file = "rtl/rr_arbiter.sv"
+lines = [22, 22]

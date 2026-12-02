@@ -1,0 +1,31 @@
+{
+  "debugger": [
+    {
+      "root_cause_category": "arbitration_logic",
+      "suspect_file": "rtl/rr_arbiter.sv",
+      "suspect_lines": [
+        22,
+        22
+      ],
+      "confidence": 0.9,
+      "summary": "The 'found' flag is never set, so every asserted request inside the scan gets a grant.",
+      "explanation": "The scan loop only grants when !found, but found is never raised after the first grant, so all requesters with req=1 are granted. a_onehot0 fails as soon as two requests are active, and the reference model reports grant mismatches.",
+      "evidence": [
+        "a_onehot0: grant has multiple bits set",
+        "failure appears at the first cycle with >=2 requests"
+      ]
+    }
+  ],
+  "fixer": [
+    {
+      "rationale": "Set found after granting so only the first requester in scan order wins.",
+      "edits": [
+        {
+          "file": "rtl/rr_arbiter.sv",
+          "search": "        grant[idx] = 1'b1;",
+          "replace": "        grant[idx] = 1'b1;\n        found      = 1'b1;"
+        }
+      ]
+    }
+  ]
+}

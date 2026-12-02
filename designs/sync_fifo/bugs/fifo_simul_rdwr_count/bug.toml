@@ -1,0 +1,5 @@
+id = "fifo_simul_rdwr_count"
+title = "count wrong on simultaneous read and write"
+category = "counter_logic"
+file = "rtl/sync_fifo.sv"
+lines = [41, 42]

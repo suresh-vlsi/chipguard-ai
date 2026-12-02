@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CHIPGUARD AI — RTL Verification & Self-Repair</title><style>
+:root{--bg:#080d16;--panel:#101927;--line:#24354a;--text:#e8f0fa;--muted:#9aabc0;--cyan:#3bd7e8;--green:#5be0a4}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#15344a,transparent 42%),var(--bg);color:var(--text);font:16px/1.65 Inter,Segoe UI,Arial,sans-serif}.wrap{max-width:1050px;margin:auto;padding:32px 22px}.nav{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.brand{font-weight:800;letter-spacing:2px}.brand i{font-style:normal;color:var(--cyan)}.nav a,.btn{color:var(--cyan);text-decoration:none;border:1px solid #27657a;padding:8px 13px;border-radius:7px;font-size:13px}.hero{padding:78px 0 52px}.eyebrow{color:var(--cyan);letter-spacing:2px;font:12px ui-monospace,monospace}.hero h1{font-size:clamp(38px,7vw,68px);line-height:1.05;max-width:800px;margin:18px 0}.hero p{color:var(--muted);max-width:760px;font-size:18px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn.primary{background:#0b728d;color:white}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}.card{background:linear-gradient(145deg,#122033,#0c1420);border:1px solid var(--line);border-radius:11px;padding:20px}.card h3{margin:0 0 8px;font-size:16px}.card p{color:var(--muted);font-size:13px;margin:0}.section{margin:54px 0}.section h2{font-size:22px}.section p,.section li{color:var(--muted)}pre{overflow:auto;background:#050a11;border:1px solid var(--line);padding:17px;border-radius:9px;color:#c3d6e8;font-size:13px}.metrics{display:flex;gap:12px;flex-wrap:wrap}.metrics span{background:#0e1a29;border:1px solid var(--line);padding:10px 14px;border-radius:7px;font:12px ui-monospace,monospace;color:var(--cyan)}footer{border-top:1px solid var(--line);padding:25px 0;color:#73869e;font-size:12px}@media(max-width:760px){.grid{grid-template-columns:1fr}.hero{padding-top:50px}}
+</style></head><body><div class="wrap"><nav class="nav"><div class="brand">◈ CHIPGUARD <i>AI</i></div><a href="https://github.com/suresh-vlsi/chipguard-ai">GitHub Repository ↗</a></nav><main><section class="hero"><div class="eyebrow">LOCAL-FIRST EDA · OPEN SOURCE · ZERO REQUIRED API COST</div><h1>Find RTL bugs.<br><span style="color:var(--cyan)">Explain failures.</span><br>Validate repairs.</h1><p>CHIPGUARD AI is an agentic SystemVerilog verification and debugging workflow. It combines simulation evidence, assertion failures, guarded patch generation and independent regression validation — with an optional local coding model.</p><div class="actions"><a class="btn primary" href="https://github.com/suresh-vlsi/chipguard-ai">Explore source code ↗</a><a class="btn" href="#quickstart">Quick start</a><a class="btn" href="#quickstart">Run the live demo locally</a></div></section>
+<div class="metrics"><span>03 RTL DESIGNS</span><span>08 INJECTED BUG SCENARIOS</span><span>REPLAY + OLLAMA</span><span>NO PAID API REQUIRED</span></div>
+<div class="grid"><article class="card"><h3>01 / Verify</h3><p>Verilator lint, compile and multi-seed simulation with SystemVerilog testbenches and SVA checkers.</p></article><article class="card"><h3>02 / Diagnose</h3><p>Collect functional failures and evidence, then inspect the specification, RTL and waveform context.</p></article><article class="card"><h3>03 / Repair safely</h3><p>Stage a guarded patch and independently rebuild and re-run regression before reporting a validated result.</p></article></div>
+<section class="section"><h2>Design corpus</h2><ul><li><b>sync_fifo</b> — occupancy, full/empty and simultaneous read/write behavior</li><li><b>rr_arbiter</b> — one-hot grants, fairness and reset/pointer behavior</li><li><b>stream_reg</b> — ready/valid protocol and data retention</li></ul></section>
+<section class="section"><h2>Architecture</h2><pre>SystemVerilog RTL + SVA + Testbench
+              │
+              ▼
+     Verilator verification
+              │
+              ▼
+       Evidence collection
+              │
+              ▼
+       Debugger agent ─────── Ollama local model (optional)
+              │
+              ▼
+        Guarded RTL patch
+              │
+              ▼
+    Independent regression validation
+              │
+              ▼
+        Markdown / JSON report</pre></section>
+<section class="section" id="quickstart"><h2>Run locally (Ubuntu / WSL)</h2><pre>sudo apt update
+sudo apt install -y python3 python3-venv python3-pip verilator make g++
+unzip CHIPGUARD_AI_Public_Demo.zip
+cd chipguard-ai
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e .
+make test
+python dashboard/server.py</pre><p>Open <code>http://127.0.0.1:8501</code>. For a deterministic demo select Replay. For local model reasoning, install Ollama and pull a supported coding model as described in the README.</p></section>
+<section class="section"><h2>Transparent evaluation</h2><p>Replay mode runs recorded agent decisions for repeatable integration demonstrations; it is not live AI reasoning. Ollama mode uses a model running on your own machine. Report performance only after running the benchmark in your own environment. Simulation-based validation is not a substitute for formal equivalence or silicon sign-off.</p></section></main><footer>CHIPGUARD AI · Free local-first RTL verification prototype · Review generated patches before production use.</footer></div></body></html>

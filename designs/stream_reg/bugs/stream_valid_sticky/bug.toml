@@ -1,0 +1,5 @@
+id = "stream_valid_sticky"
+title = "m_valid never clears - items duplicated"
+category = "handshake_protocol"
+file = "rtl/stream_reg.sv"
+lines = [21, 21]

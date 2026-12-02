@@ -1,0 +1,5 @@
+id = "stream_ready_always"
+title = "s_ready tied high - data lost under backpressure"
+category = "handshake_protocol"
+file = "rtl/stream_reg.sv"
+lines = [14, 14]

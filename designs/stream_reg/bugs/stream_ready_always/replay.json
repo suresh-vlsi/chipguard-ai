@@ -1,0 +1,31 @@
+{
+  "debugger": [
+    {
+      "root_cause_category": "handshake_protocol",
+      "suspect_file": "rtl/stream_reg.sv",
+      "suspect_lines": [
+        14,
+        14
+      ],
+      "confidence": 0.9,
+      "summary": "s_ready is tied to 1, so the register accepts new data while a stalled item is still waiting and overwrites it.",
+      "explanation": "With m_valid=1 and m_ready=0 the held item must be preserved and s_ready must be low. The buggy ready overwrites m_data (or clears m_valid) in that situation, so a_ready_def and a_hold_until_accept fire and the scoreboard sees lost or corrupted items.",
+      "evidence": [
+        "a_ready_def: s_ready=1 while m_valid=1 and m_ready=0",
+        "a_hold_until_accept: m_data changed during stall"
+      ]
+    }
+  ],
+  "fixer": [
+    {
+      "rationale": "Restore the backpressure term: ready when empty or when the output is being consumed.",
+      "edits": [
+        {
+          "file": "rtl/stream_reg.sv",
+          "search": "assign s_ready = 1'b1;",
+          "replace": "assign s_ready = !m_valid || m_ready;"
+        }
+      ]
+    }
+  ]
+}
