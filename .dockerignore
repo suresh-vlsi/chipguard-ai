@@ -2,3 +2,16 @@ runs/
 .git/
 __pycache__/
 *.egg-info/
+
+# Local-only infrastructure and sensitive files
+worker/
+chipguard-worker-bridge-starter/
+docker-compose.worker.local.yml
+Dockerfile.worker-service
+Dockerfile.worker
+Dockerfile.backup
+*.backup
+proof/
+.env
+.env.*
+!.env.example

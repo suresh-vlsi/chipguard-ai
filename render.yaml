@@ -1,0 +1,17 @@
+﻿services:
+  - type: web
+    name: chipguard-ai
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: CHIPGUARD_DEMO_HOST
+        value: "0.0.0.0"
+      - key: CHIPGUARD_DEMO_PASSWORD
+        generateValue: true
+      - key: CHIPGUARD_ENABLE_CUSTOM_UPLOAD
+        value: "0"
+      - key: CHIPGUARD_DEMO_ALLOW_OLLAMA
+        value: "0"

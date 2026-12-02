@@ -4,3 +4,17 @@ __pycache__/
 .venv/
 obj_dir/
 *.vcd
+
+# Local worker infrastructure - never publish
+worker/
+chipguard-worker-bridge-starter/
+docker-compose.worker.local.yml
+Dockerfile.worker-service
+Dockerfile.worker
+Dockerfile.backup
+dashboard/server.py.backup
+src/chipguard/cli.py.backup
+proof/
+.env
+.env.*
+!.env.example

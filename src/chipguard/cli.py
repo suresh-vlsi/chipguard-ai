@@ -13,12 +13,14 @@ from . import __version__
 from .backends.base import Backend, BackendError
 from .backends.ollama_backend import OllamaBackend
 from .backends.replay_backend import ReplayBackend
+from .backends.sarvam_backend import SarvamBackend
 from .bench import run_bench, smoke
 from .config import AgentConfig, BugInfo, find_design_dirs, list_bugs, load_agent_config, load_design
 from .models import DesignSpec
 from .pipeline import Pipeline
 from .agents.verifier import signature_markdown, verify
 from .tools.sim import VerilatorSimulator
+from .tools.remote_sim import RemoteDockerSimulator
 
 
 def _sources(design: DesignSpec, bug_id: Optional[str], rtl: Optional[str]) -> tuple[dict[str, Path], Optional[BugInfo]]:
@@ -49,7 +51,14 @@ def _backend(cfg: AgentConfig, bug: Optional[BugInfo]) -> Backend:
             max_steps=cfg.max_tool_steps,
             host=os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434"),
         )
-    raise SystemExit(f"unsupported backend: {cfg.backend}. Choose ollama or replay.")
+    if cfg.backend == "sarvam":
+        return SarvamBackend(
+            model=os.environ.get("SARVAM_MODEL", "glm5.3"),
+            max_steps=cfg.max_tool_steps,
+            api_key=os.environ.get("SARVAM_API_KEY"),
+            base_url=os.environ.get("SARVAM_BASE_URL", "https://api.sarvam.ai/v2"),
+        )
+    raise SystemExit(f"unsupported backend: {cfg.backend}. Choose ollama, sarvam or replay.")
 
 
 def _cfg(args: argparse.Namespace) -> AgentConfig:
@@ -107,7 +116,7 @@ def cmd_fix(args: argparse.Namespace) -> int:
     d = load_design(args.design)
     sources, bug = _sources(d, args.bug, args.rtl)
     backend = _backend(cfg, bug)
-    sim = VerilatorSimulator(timeout_s=cfg.sim_timeout_s)
+    sim = RemoteDockerSimulator(timeout_s=cfg.sim_timeout_s) if os.environ.get("CHIPGUARD_SIMULATOR") == "remote" else VerilatorSimulator(timeout_s=cfg.sim_timeout_s)
     run_dir = Path(cfg.runs_dir) / f"{time.strftime('%Y%m%d-%H%M%S')}_{d.name}_{args.bug or 'custom'}"
     rep = Pipeline(d, sim, backend, cfg, run_dir).run(sources)
     print(f"\nstatus: {rep.status}\nreport: {run_dir / 'report.md'}")
@@ -147,7 +156,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     def common(sp: argparse.ArgumentParser) -> None:
         sp.add_argument("--config", help="path to agent.toml (default: config/agent.toml)")
-        sp.add_argument("--backend", choices=["ollama", "replay"])
+        sp.add_argument("--backend", choices=["ollama", "sarvam", "replay"])
         sp.add_argument("--model")
 
     s = sub.add_parser("doctor", help="check the toolchain"); s.set_defaults(fn=cmd_doctor)
